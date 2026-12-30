@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mõlgid parklas, vigastused mujal</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="stiil.css">
+<link rel="stylesheet" href="leht.css"></head><body>
+<nav><b>2022–2025</b><a href="2026.html">2026 jooksvalt</a></nav>
+<main>
+<h1>Mõlgid parklas, vigastused mujal</h1>
+<div class="joon"></div>
+<p class="sisse" style="margin-top:22px">Millistes olukordades juhtub liikluskindlustuse juhtumeid kõige rohkem ja millistes saavad inimesed viga? Vastused on väga erinevad.</p>
+<section class="fakt" id="fakt"></section><p class="mark">Iga parkimiskoht tähistab 0,5% juhtumitest. Parkimisega seotud juhtumid on täidetud kohad.</p>
+<section class="kaart"><h2 id="kpealk"></h2>
+<p class="alap">Juhtumite jaotus kahjusumma järgi igas olukorras, 2022–2025</p>
+<div class="voti k" id="kahjuvoti"></div><div class="keri" id="kahju"></div>
+<p class="alap markus">Summad on LKF-i andmetes ümardatud. Väike summa ei tähenda väikest vigastust: ka jalakäijale otsasõitudest on suur osa odavaimas klassis.</p>
+<details><summary>Näita andmeid tabelina</summary><div class="keri" id="kahjutabel"></div></details></section>
+<section class="kaart"><h2>Jalakäijale või ratturile otsasõit on haruldane, aga üle veerandi isikukahjudest</h2>
+<p class="alap">Olukorra osakaal kõigist juhtumitest ja isikukahjuga juhtumitest, 2022–2025</p>
+<div class="voti"><span><i style="background:var(--park)"></i>osakaal kõigist juhtumitest</span><span><i style="background:var(--viga)"></i>osakaal isikukahjuga juhtumitest</span></div>
+<div class="keri" id="graafik"></div><details><summary>Näita andmeid tabelina</summary><div class="keri" id="tabel"></div></details></section>
+<section class="kaart"><h2>Ratturite hooaeg on suvi, jalakäijate tipp on november</h2>
+<p class="alap">Jalakäijale ja jalgratturile otsasõitude arv kuude kaupa, 2022–2025 kokku</p>
+<div class="keri" id="hooaeg"></div><p class="alap markus" id="hmarkus"></p>
+<details><summary>Näita andmeid tabelina</summary><div class="keri" id="hooaegtabel"></div></details></section>
+<section class="kaart"><h2>Saaremaal, Hiiumaal ja mitmes väiksemas linnas on üle poole juhtumitest seotud parkimisega</h2>
+<p class="alap">Parkimisjuhtumite osakaal omavalitsuse kõigist juhtumitest, 2022–2025. Näidatud on 4 × 4 km ruudud, kus oli vähemalt üks juhtum.</p>
+<div class="voti k" id="kvoti"></div><div class="keri" id="kaart"></div></section>
+<section class="kaart"><h2>Kuidas andmetest sai lugu</h2><ol class="samm" id="samm"></ol></section>
+<section class="kaart"><h2>Andmed ja peamine tulemus</h2><div id="kirjeldus"></div></section>
+<footer id="jalus"></footer></main><div id="vihje" role="status"></div>
+<script src="andmed.js"></script><script src="ikoonid.js"></script><script src="graafikud.js"></script><script>
+const A=window.ANDMED;
+const P=A.ryhmad.find(r=>r.nimi=='Parkimine'),J=A.ryhmad.find(r=>r.nimi.startsWith('Jalak'));
+$('fakt').innerHTML=[['park',0,P.pn,'park-t','kõigist juhtumitest on seotud parkimisega'],['viga',1,P.pv,'viga-t','isikukahjuga juhtumitest on seotud parkimisega']].map(([i,x,v,c,t])=>`<div><div class="n">${ikoon(i,x)}<strong style="color:var(--${c})">${f(v)}%</strong></div><p>${t}</p>${parkla(v,`var(--${c})`)}</div>`).join('');
+hantel(A.ryhmad);
+{const K=[[35,'#CFE0EF','alla 35%'],[45,'#8DB8DB','35–45%'],[55,'#3E86C0','45–55%'],[101,'#0B3F70','55% ja rohkem']],C=p=>p==null?'#D5D8DB':K.find(k=>p<k[0])[1];
+$('kvoti').innerHTML=K.map(k=>`<span><i style="background:${k[1]}"></i>${k[2]}</span>`).join('')+'<span><i style="background:#D5D8DB"></i>alla 100 juhtumi</span>';
+const xs=A.ruudud.map(r=>r[0]),ys=A.ruudud.map(r=>r[1]),x0=Math.min(...xs),y1=Math.max(...ys)+A.m,k=960/(Math.max(...xs)+A.m-x0),h=(y1-Math.min(...ys))*k,q=A.m*k;
+let s=A.ruudud.map(([x,y,o])=>{const v=A.kov[o];return`<rect x="${((x-x0)*k).toFixed(1)}" y="${((y1-y)*k-q).toFixed(1)}" width="${(q-1).toFixed(1)}" height="${(q-1).toFixed(1)}" rx="1.5" fill="${C(v.p)}" data-v="${o}: ${v.p==null?'liiga vähe juhtumeid':f(v.p)+'% parkimisega seotud'} (${t(v.n)} juhtumit)"/>`}).join('');
+for(const o of ['Tallinn','Tartu linn','Narva linn','Hiiumaa vald','Saaremaa vald','Häädemeeste vald','Viljandi linn']){const v=A.kov[o],e=o=='Narva linn'||o=='Häädemeeste vald';s+=`<text x="${(v.x-x0)*k+(e?-10:10)}" y="${(y1-v.y)*k-10}" text-anchor="${e?'end':'start'}" font-size="16" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="5" pointer-events="none">${o.replace(/ (linn|vald)/,'')} ${f(v.p,0)}%</text>`}
+$('kaart').innerHTML=`<svg viewBox="0 0 970 ${h.toFixed(0)}" role="img" aria-label="Eesti kaart: parkimisjuhtumite osakaal omavalitsuse kaupa">${s}</svg>`}
+{const T=['#E1E5E8','#AEB7BE','#6B7680','#2C3136'],H=50,x0=330,W=600,Q=k=>A.kahju[k].map(v=>v/A.kahju[k].reduce((a,b)=>a+b)*100);
+const N=Object.keys(A.kahju).sort((a,b)=>a.startsWith('Muu')-b.startsWith('Muu')||Q(a)[3]-Q(b)[3]);
+$('kpealk').textContent=`Suur kahju on parkimisel haruldane: vähemalt 10 500 eurot on ${f(Q('Parkimine')[3])}% juhtumitest`;
+$('kahjuvoti').innerHTML=A.klassid.map((k,i)=>`<span><i style="background:${T[i]}"></i>${k}</span>`).join('');
+let s='';N.forEach((k,i)=>{const y=i*H,q=Q(k),e=k=='Parkimine'||k.startsWith('Jalak');let x=x0;s+=`<text x="312" y="${y+27}" text-anchor="end" font-size="16" font-weight="${e?600:400}">${k}</text>`;
+if(e){const p=k=='Parkimine',ix=p?190:0;s+=`<rect x="${ix}" y="${y+5}" width="34" height="34" rx="5" fill="${p?'#0A5FA8':'#D8431F'}"/><g class="ikg" color="#fff" transform="translate(${ix+5} ${y+10}) scale(.6)">${IKOON[p?'park':'jala']}</g>`}
+q.forEach((v,j)=>{const w=v/100*W;s+=`<rect x="${x}" y="${y+6}" width="${Math.max(w-2,1)}" height="32" rx="2" fill="${T[j]}" data-v="${k}, ${A.klassid[j]}: ${f(v)}% (${t(A.kahju[k][j])} juhtumit)"/>`;if(j==3)s+=`<text x="${x0+W+10}" y="${y+27}" font-size="16" font-weight="${e?600:400}">${f(v)}%</text>`;x+=w})});
+$('kahju').innerHTML=`<svg viewBox="0 0 1000 ${N.length*H}" role="img" aria-label="Kahjusumma klasside osakaal olukorra kaupa">${s}</svg>`;
+$('kahjutabel').innerHTML='<table><tr><th>Olukord</th>'+A.klassid.map(k=>`<th>${k}</th>`).join('')+'</tr>'+N.map(k=>`<tr><td>${k}</td>${Q(k).map(v=>`<td>${f(v)}%</td>`).join('')}</tr>`).join('')+'</table>'}
+{const M=['jaan','veebr','märts','apr','mai','juuni','juuli','aug','sept','okt','nov','dets'],X=i=>60+i*70,Y=v=>270-v*2.05,D=[['jala','Jalakäijad','#2C3136'],['ratas','Ratturid','#D8431F']];let s='';
+for(let v=0;v<=120;v+=40)s+=`<line x1="44" x2="845" y1="${Y(v)}" y2="${Y(v)}" stroke="#E6EAEE"/><text x="34" y="${Y(v)+5}" font-size="14" text-anchor="end" style="fill:#5A646D">${v}</text>`;
+s+=M.map((m,i)=>`<text x="${X(i)}" y="296" font-size="14" text-anchor="middle" style="fill:#5A646D">${m}</text>`).join('');
+D.forEach(([k,n,c])=>{const a=A.hooaeg[k],p=a.indexOf(Math.max(...a));s+=`<polyline points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(p)}" cy="${Y(a[p])}" r="6" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${X(p)}" y="${Y(a[p])-13}" font-size="16" font-weight="600" text-anchor="middle">${a[p]}</text>
+<rect x="852" y="${Y(a[11])-17}" width="34" height="34" rx="5" fill="${c}"/><g class="ikg" color="#fff" transform="translate(857 ${Y(a[11])-12}) scale(.6)">${IKOON[k]}</g><text x="894" y="${Y(a[11])+5}" font-size="16" font-weight="600">${n}</text>`});
+M.forEach((m,i)=>s+=`<rect x="${X(i)-35}" y="10" width="70" height="265" fill="transparent" data-v="${m}: jalakäijad ${A.hooaeg.jala[i]}, ratturid ${A.hooaeg.ratas[i]}"/>`);
+$('hooaeg').innerHTML=`<svg viewBox="0 0 1000 305" role="img" aria-label="Otsasõidud jalakäijatele ja ratturitele kuude kaupa">${s}</svg>`;
+const z=A.hooaeg.ratas,su=a=>a.reduce((x,y)=>x+y);$('hmarkus').textContent=`${f(su(z.slice(4,9))/su(z)*100,0)}% ratturile otsasõitudest juhtus maist septembrini. Suvel sõidetakse rattaga ka rohkem, seega ei näita arv, kui ohtlik on üks sõit.`;
+$('hooaegtabel').innerHTML='<table><tr><th>Kuu</th>'+D.map(k=>`<th>${k[1]}</th>`).join('')+'</tr>'+M.map((m,i)=>`<tr><td>${m}</td><td>${A.hooaeg.jala[i]}</td><td>${z[i]}</td></tr>`).join('')+'</table>'}
+$('samm').innerHTML=[['LKF-i register',`4 aastafaili, ${t(A.n)} juhtumit`],['Kontroll','korduvaid juhtumeid ega puuduvaid koordinaate ei leitud'],['Rühmitamine','olukorra tüübid koondatud 7 rühma'],['Võrdlus','osakaal kõigist juhtumitest vs isikukahjudest']].map(([a,b],i)=>`<li>${ikoon(['andmed','kontroll','ruhmad','vordlus'][i])}<b>${a}</b>${b}</li>`).join('');
+$('kirjeldus').innerHTML=`<p>Andmestik sisaldab ${t(A.n)} liikluskindlustuse juhtumit aastatest 2022–2025. Iga rida on üks juhtum: aeg, koht, olukorra tüüp, ümardatud kahjusumma ja märge, kas keegi sai viga. Isikukahju oli ${t(A.v)} juhtumil ehk ${f(A.v/A.n*100)}%.</p><p>Parkimisega on seotud ${f(P.pn)}% juhtumitest, kuid vaid ${f(P.pv)}% isikukahjuga juhtumitest. Jalakäijale või jalgratturile otsasõit moodustab ${f(J.pn)}% juhtumitest, aga ${f(J.pv)}% isikukahjuga juhtumitest. Muster kordub igal aastal: parkimise osakaal oli ${f(Math.min(...A.aastad.map(a=>a.pn)),0)}–${f(Math.max(...A.aastad.map(a=>a.pn)),0)}%.</p><p>Andmed hõlmavad ainult liikluskindlustuse juhtumeid, mitte kaskojuhtumeid ega kõiki liiklusõnnetusi. Otsasõit, milles keegi viga ei saanud, ei pruugi andmetesse jõuda, seega ei näita osakaalud õnnetusse sattumise riski. Register täieneb pidevalt ja hilisem väljavõte võib veidi erineda. Kaardil on halliks jäetud omavalitsused, kus oli nelja aasta jooksul alla 100 juhtumi, sest nende osakaal kõiguks juhuslikult.</p>`;
+$('jalus').textContent=`Andmed: Eesti Liikluskindlustuse Fond (LKF) 2026, kaart.lkf.ee, alla laaditud ${A.alla_laaditud}.`;
+
+</script></body></html>

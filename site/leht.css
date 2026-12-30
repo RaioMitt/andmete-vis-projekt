@@ -1,0 +1,12 @@
+main,nav{max-width:1100px;margin:auto;padding:0 24px}nav{display:flex;gap:24px;padding-top:20px;font-size:15px}nav b{border-bottom:3px solid #fff}nav span{color:var(--hallh)}
+h1{margin:52px 0 18px}.sisse{font-size:19px;max-width:62ch;margin:0 0 26px}
+p{max-width:68ch;margin:0 0 14px}.alap{color:var(--hall);font-size:16px}
+.fakt{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin:36px 0 12px}.fakt .n{display:flex;gap:14px;align-items:center}.fakt strong{font-weight:900;font-size:clamp(46px,7.4vw,80px);line-height:1}.fakt p{margin:8px 0 14px}
+.mark{color:var(--hallh);font-size:15px;margin-bottom:36px}
+section.kaart{margin:28px 0}svg text{fill:var(--tint)}
+.samm{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:0;margin:18px 0 0;list-style:none}.samm li{font-size:15px}.samm b{display:block;font-size:18px;margin-top:8px}
+table{border-collapse:collapse;font-size:15px;width:100%}td,th{text-align:right;padding:5px 8px;border-bottom:1px solid var(--joon)}td:first-child,th:first-child{text-align:left}summary{cursor:pointer;color:var(--hall);font-size:15px;margin-top:14px}
+#vihje{position:fixed;pointer-events:none;background:var(--tint);color:#fff;font-size:14px;padding:7px 10px;border-radius:4px;opacity:0;max-width:270px;z-index:9}
+.keri{overflow-x:auto}.markus{margin:14px 0 0;font-size:15px}footer{color:var(--hallh);font-size:14px;padding:4px 0 48px}
+@media(max-width:680px){.fakt,.samm{grid-template-columns:1fr}.kaart{padding:20px 16px}#graafik svg{min-width:620px}#kaart svg,#hooaeg svg{min-width:560px}#kahju svg{min-width:620px}}
+nav a{color:var(--hallh);text-decoration:none}nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline}

@@ -1,0 +1,16 @@
+/* CVI "Parkla": asfalt, valged jooned, märgisinine */
+:root{--asfalt:#2C3136;--valge:#fff;--tint:#20252A;--hall:#5A646D;--hallh:#C3CAD0;--joon:#DDE2E7;
+--park:#0A5FA8;--viga:#D8431F;--park-t:#5AA9EA;--viga-t:#FF7A55;
+--k1:#CFE0EF;--k2:#8DB8DB;--k3:#3E86C0;--k4:#0B3F70;--k0:#D5D8DB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--asfalt);color:var(--valge);font:400 17px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-weight:900;font-size:clamp(38px,6vw,72px);line-height:1.02;margin:0;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(22px,2.7vw,29px);line-height:1.2;margin:0 0 6px;max-width:44ch}
+b,strong{font-weight:600}
+.joon{height:10px;background:repeating-linear-gradient(90deg,var(--valge) 0 56px,transparent 56px 92px)}
+.kaart{background:var(--valge);color:var(--tint);border-radius:4px;padding:28px}
+.ik{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1px #0001;background:var(--park);color:#fff;flex:none}
+.ik.x{background:var(--viga)}.ik svg{width:34px;height:34px}
+.ik svg,.ikg{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linejoin:miter}
+.voti{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:12px 0}.voti i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px}.voti.k i{border-radius:3px}
+svg{display:block}svg text{font-family:inherit}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 jooksvalt: mõlgid parklas, vigastused mujal</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="stiil.css">
+<link rel="stylesheet" href="leht.css">
+<style>.vordle{color:var(--hallh)}#kuud svg{min-width:560px}</style>
+</head><body>
+<nav><a href="index.html">2022–2025</a><b>2026 jooksvalt</b></nav>
+<main>
+<h1>Kas 2026 kordab sama mustrit?</h1><div class="joon"></div>
+<p class="sisse" style="margin-top:22px" id="sisse"></p>
+<section class="fakt" id="fakt"></section><p class="mark">Iga parkimiskoht tähistab 0,5% juhtumitest.</p>
+<section class="kaart"><h2 id="kpealk"></h2><p class="alap">Juhtumite arv kuus: 2026 võrreldes 2022.–2025. aasta keskmisega</p>
+<div class="voti k"><span><i style="background:var(--park)"></i>2026</span><span><i style="background:var(--k2)"></i>2026, kuu andmed on veel puudulikud</span><span><i style="background:var(--tint);height:4px;width:22px;vertical-align:4px;border-radius:0"></i>2022–2025 keskmine</span></div>
+<div class="keri" id="kuud"></div><p class="alap markus">Juhtumid jõuavad registrisse viivitusega. Seepärast ei tähenda viimaste kuude madalam tulp, et juhtumeid oli vähem.</p>
+<details><summary>Näita andmeid tabelina</summary><div class="keri" id="kuutabel"></div></details></section>
+<section class="kaart"><h2 id="gpealk"></h2><p class="alap">Olukorra osakaal kõigist juhtumitest ja isikukahjuga juhtumitest, 2026</p>
+<div class="voti"><span><i style="background:var(--park)"></i>osakaal kõigist juhtumitest</span><span><i style="background:var(--viga)"></i>osakaal isikukahjuga juhtumitest</span></div>
+<div class="keri" id="graafik"></div><details><summary>Näita andmeid tabelina</summary><div class="keri" id="tabel"></div></details></section>
+<footer id="jalus"></footer></main><div id="vihje" role="status"></div>
+<script src="andmed.js"></script><script src="andmed_2026.js"></script><script src="ikoonid.js"></script><script src="graafikud.js"></script><script>
+const A=window.ANDMED,B=window.JOOKSEV,leia=(a,n)=>a.find(r=>r.nimi.startsWith(n))||{pn:0,pv:0};
+const kp=x=>x.split('-').reverse().join('.');
+$('sisse').innerHTML=`Leht uueneb kord päevas. Andmed on seisuga <b>${B.uuendatud}</b>: ${t(B.n)} juhtumit, neist ${t(B.v)} isikukahjuga. Viimane juhtum on kuupäevaga ${kp(B.viimane)}.`;
+const P=leia(B.ryhmad,'Parkimine'),P0=leia(A.ryhmad,'Parkimine'),J=leia(B.ryhmad,'Jalak');
+$('fakt').innerHTML=[['park',0,P.pn,P0.pn,'park-t','kõigist juhtumitest on seotud parkimisega'],['viga',1,P.pv,P0.pv,'viga-t','isikukahjuga juhtumitest on seotud parkimisega']].map(([i,x,v,e,c,s])=>`<div><div class="n">${ikoon(i,x)}<strong style="color:var(--${c})">${f(v)}%</strong></div><p>${s}<br><span class="vordle">2022–2025: ${f(e)}%</span></p>${parkla(v,`var(--${c})`)}</div>`).join('');
+{const M=['jaan','veebr','märts','apr','mai','juuni','juuli','aug','sept','okt','nov','dets'],K=A.kuukeskmine,mx=Math.ceil(Math.max(...K,...B.kuud.map(k=>k.n))/1000)*1000,X=i=>60+i*78,Y=v=>250-v/mx*230;let s='';
+for(let v=0;v<=mx;v+=1000)s+=`<line x1="50" x2="990" y1="${Y(v)}" y2="${Y(v)}" stroke="#E6EAEE"/><text x="42" y="${Y(v)+5}" font-size="14" text-anchor="end" style="fill:#5A646D">${t(v)}</text>`;
+M.forEach((m,i)=>{const b=B.kuud[i];s+=`<g data-v="${m}: ${b?t(b.n)+' juhtumit'+(b.puudulik?' (puudulik)':''):'andmeid veel pole'}, 2022–2025 keskmine ${t(K[i])}"><rect x="${X(i)}" y="20" width="78" height="232" fill="transparent"/>${b?`<rect x="${X(i)+13}" y="${Y(b.n)}" width="52" height="${250-Y(b.n)}" rx="2" fill="${b.puudulik?'#8DB8DB':'#0A5FA8'}"/>`:''}<path d="M${X(i)+6} ${Y(K[i])}h66" stroke="#fff" stroke-width="7"/><path d="M${X(i)+6} ${Y(K[i])}h66" stroke="#20252A" stroke-width="3"/><text x="${X(i)+39}" y="274" font-size="14" text-anchor="middle" style="fill:#5A646D">${m}</text></g>`});
+$('kuud').innerHTML=`<svg viewBox="0 0 1000 284" role="img" aria-label="Juhtumite arv kuus 2026. aastal ja 2022–2025 keskmine">${s}</svg>`;
+$('kuutabel').innerHTML='<table><tr><th>Kuu</th><th>2026</th><th>2022–2025 keskmine</th></tr>'+M.map((m,i)=>`<tr><td>${m}${B.kuud[i]?.puudulik?' (puudulik)':''}</td><td>${B.kuud[i]?t(B.kuud[i].n):'–'}</td><td>${t(K[i])}</td></tr>`).join('')+'</table>';
+let a=0,b=0,n=0;B.kuud.forEach((k,i)=>{if(!k.puudulik){a+=k.n;b+=K[i];n++}});const e=(a/b-1)*100;
+$('kpealk').textContent=n?`${n==1?'Esimesel täielikul kuul':`Esimese ${n} kuuga`} oli juhtumeid ${Math.abs(e)<1?'sama palju kui':`${f(Math.abs(e),0)}% ${e>0?'rohkem':'vähem'} kui`} varem keskmiselt`:'Täielikke kuid veel ei ole';}
+$('gpealk').textContent=`Jalakäijale või ratturile otsasõit on ${f(J.pn)}% juhtumitest, aga ${f(J.pv,0)}% isikukahjudest`;
+hantel(B.ryhmad);
+$('jalus').textContent=`Andmed: Eesti Liikluskindlustuse Fond (LKF) ${B.uuendatud.slice(6,10)}, kaart.lkf.ee. Register täieneb pidevalt.`;
+</script></body></html>

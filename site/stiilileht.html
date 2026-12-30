@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stiilileht: Parkla</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="stiil.css">
+<style>
+@page{size:A3 landscape;margin:0}
+main{max-width:1500px;margin:auto;padding:24px 44px}
+.pea{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:16px}.pea h1{font-size:54px}.pea span{color:var(--hallh)}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:24px}.g>div{min-width:0}
+.kaart{padding:22px}h2{font-size:21px;margin-bottom:14px}.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c3{grid-column:span 3}
+.v{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;font-size:14px;line-height:1.35}.v i{display:block;height:84px;border-radius:4px;border:1px solid #0003;margin-bottom:7px}.v b{display:block}
+.skaala{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;font-size:13px;margin-top:18px}.skaala i{display:block;height:28px;margin-bottom:4px}
+.t{display:grid;grid-template-columns:88px 1fr;gap:10px 14px;align-items:baseline}.t small{color:var(--hall);font-size:13px;line-height:1.3}
+.iko{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 6px;font-size:13px;text-align:center;line-height:1.25}.iko .ik{display:grid;margin:0 auto 5px}
+.as h2{color:#fff}.as{padding:22px 0}
+.pai{display:grid;gap:6px;font-size:12px;color:#fff}.pai div{background:var(--asfalt);border-radius:3px;padding:6px 8px}.pai .w{background:#fff;color:var(--tint);border:1.5px solid var(--asfalt)}.pai .r{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0;background:none}
+svg text{fill:var(--tint);font-size:15px}
+@media(max-width:900px){.g>div{grid-column:1/-1!important}.v{grid-template-columns:repeat(3,1fr)}main{padding:24px 16px}.pea{display:block}}
+</style></head><body><main>
+<div class="pea"><h1>Parkla</h1><span>Stiilileht: „Mõlgid parklas, vigastused mujal“</span></div><div class="joon"></div>
+<div class="g">
+<div class="kaart c8"><h2>Värvid</h2><div class="v" id="v"></div><div class="skaala" id="sk"></div></div>
+<div class="kaart c4"><h2>Ikoonid</h2><div class="iko" id="iko"></div></div>
+<div class="kaart c5"><h2>Kirjad: Overpass</h2><div class="t">
+<small>H1<br>900, 72 px</small><span style="font-weight:900;font-size:44px;line-height:1">Mõlgid parklas</span>
+<small>H2<br>900, 29 px</small><span style="font-weight:900;font-size:27px;line-height:1.15">Pealkiri ütleb sõnumi</span>
+<small>Sisu<br>400, 17 px</small><span>Lühike selgitav tekst: õ ä ö ü š ž 0123456789</span>
+<small>Esiletõst<br>600</small><span><b>Oluline sõna poolpaksuna</b></span>
+<small>Suur arv<br>900, 80 px</small><span style="font-weight:900;font-size:58px;line-height:1;color:var(--park)">40,7%</span></div></div>
+<div class="kaart c4"><h2>Graafik</h2><svg viewBox="0 0 400 190" width="100%"><g stroke="#E6EAEE"><path d="M130 10v130M220 10v130M310 10v130"/></g>
+<text x="112" y="45" text-anchor="end" font-weight="600">Oluline</text><path d="M140 40h190" stroke="#AEB8C2" stroke-width="3"/><circle cx="140" cy="40" r="8" fill="#0A5FA8"/><circle cx="330" cy="40" r="8" fill="#D8431F"/><text x="345" y="45" font-weight="600">28,5%</text>
+<text x="112" y="105" text-anchor="end">Taust</text><path d="M190 100h70" stroke="#AEB8C2" stroke-width="3"/><g opacity=".45"><circle cx="190" cy="100" r="8" fill="#0A5FA8"/><circle cx="260" cy="100" r="8" fill="#D8431F"/></g>
+<circle cx="16" cy="172" r="7" fill="#0A5FA8"/><text x="30" y="177">kõik juhtumid</text><circle cx="160" cy="172" r="7" fill="#D8431F"/><text x="174" y="177">isikukahjuga juhtumid</text></svg></div>
+<div class="kaart c3"><h2>Paigutus</h2><div class="pai"><div>H1 + katkendjoon</div><div class="r"><div>Fakt</div><div>Fakt</div></div><div class="w">Kahjusumma</div><div class="w">Vigastused</div><div class="w">Hooaeg</div><div class="w" >Kaart</div><div class="w">Protsess</div><div class="w">Kirjeldus</div></div></div>
+<div class="as c7"><h2>Parkimiskoht: üks koht = 0,5%</h2><div id="lot"></div></div>
+<div class="as c5"><h2>Katkendjoon ja asfaldi toonid</h2><div class="joon"></div><div style="display:flex;gap:34px;margin-top:26px;font-weight:900;font-size:62px;line-height:1"><span style="color:var(--park-t)">40,7%</span><span style="color:var(--viga-t)">1,5%</span></div></div>
+</div></main><script src="ikoonid.js"></script><script>
+const $=i=>document.getElementById(i);
+$('v').innerHTML=[['Asfalt','#2C3136','taust'],['Valge','#FFFFFF','jooned, kaardid'],['Märgisinine','#0A5FA8','parkimine, kõik juhtumid'],['Hoiatuspunane','#D8431F','isikukahju'],['Sinine asfaldil','#5AA9EA','parkimine tumedal'],['Punane asfaldil','#FF7A55','isikukahju tumedal']].map(c=>`<div><i style="background:${c[1]}"></i><b>${c[0]}</b>${c[1]}<br>${c[2]}</div>`).join('');
+$('sk').innerHTML=[['#CFE0EF','alla 35%'],['#8DB8DB','35–45%'],['#3E86C0','45–55%'],['#0B3F70','55% ja rohkem'],['#D5D8DB','andmeid vähe'],['#E1E5E8','kuni 1000 €'],['#AEB7BE','2000–4000 €'],['#6B7680','5000–10 000 €'],['#2C3136','alates 10 500 €']].map(c=>`<div><i style="background:${c[0]}"></i>${c[1]}<br>${c[0]}</div>`).join('');
+$('iko').innerHTML=[['park','parkimine'],['auto','sõiduk'],['viga','isikukahju',1],['jala','jalakäija',1],['ratas','rattur',1],['andmed','andmed'],['kontroll','kontroll'],['ruhmad','rühmad'],['vordlus','võrdlus']].map(i=>`<div>${ikoon(i[0],i[2])}${i[1]}</div>`).join('');
+$('lot').innerHTML=parkla(40.7,'var(--park-t)',50,4);
+</script></body></html>
